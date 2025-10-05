@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surprise</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #1c1c3c, #0d0d1a 80%);
+      font-family: 'Great Vibes', cursive;
+      overflow: hidden;
+      color: white;
+    }
+    h1 {
+      font-size: 100px; /* 🔥 الاسم صار أكبر */
+      text-shadow: 0 0 25px rgba(255, 255, 200, 0.9);
+      opacity: 0;
+      animation: fadeIn 3s forwards;
+    }
+    p {
+      font-size: 24px;
+      margin-top: 15px;
+      opacity: 0;
+      animation: fadeIn 3s forwards;
+      animation-delay: 2s;
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    /* القمر الهلال */
+    .moon {
+      position: absolute;
+      top: 15%;
+      right: 15%;
+      width: 120px;
+      height: 120px;
+      background: #f4f4f4;
+      border-radius: 50%;
+      box-shadow: 0 0 30px rgba(255, 255, 200, 0.8);
+      overflow: hidden;
+    }
+    .moon::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 20px; /* يخلي شكل الهلال */
+      width: 100%;
+      height: 100%;
+      background: #0d0d1a;
+      border-radius: 50%;
+    }
+
+    /* نجوم صغيرة */
+    .stars {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: twinkle 3s infinite ease-in-out;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; }
+      50% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="moon"></div>
+  <h1>Rahaf</h1> <!-- ✨ غير الاسم هون إذا حبيت ✨ -->
+  <p>You’ll always be my moonlight ✨</p>
+  <p>With you, everything feels like magic 💜</p>
+
+  <div class="stars"></div>
+
+  <script>
+    const starsContainer = document.querySelector('.stars');
+    function createStar() {
+      const star = document.createElement('div');
+      star.classList.add('star');
+      const size = Math.random() * 3 + 2;
+      star.style.width = size + 'px';
+      star.style.height = size + 'px';
+      star.style.top = Math.random() * 100 + 'vh';
+      star.style.left = Math.random() * 100 + 'vw';
+      star.style.animationDuration = (2 + Math.random() * 3) + 's';
+      starsContainer.appendChild(star);
+      setTimeout(() => star.remove(), 5000);
+    }
+    setInterval(createStar, 200);
+  </script>
+</body>
+</html>
